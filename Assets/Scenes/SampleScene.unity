@@ -387,6 +387,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 917c511e8c5794f68bdc8edee11d8b32, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  mapConfig: {fileID: 11400000, guid: c1f9e3dd09b644ba2a7518e19e2c9c49, type: 2}
+  roomPrefab: {fileID: 3265868642573801606, guid: 18c451f66c75240aca16362ed45008fa, type: 3}
+  boarder: 1.2
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
