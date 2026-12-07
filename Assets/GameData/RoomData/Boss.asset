@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Boss
   m_EditorClassIdentifier: 
   roomIcon: {fileID: 21300000, guid: 8e5bebd214d59430d8dff7bb4e40f292, type: 3}
-  roomType: 5
+  roomType: 32
   sceneToLoad:
-    m_AssetGUID: 
+    m_AssetGUID: 9ebca2d93948e4c55bae84c927c6b787
     m_SubObjectName: 
     m_SubObjectType: 
     m_SubObjectGUID: 

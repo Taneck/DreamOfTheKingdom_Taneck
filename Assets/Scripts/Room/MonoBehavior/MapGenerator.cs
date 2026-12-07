@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using System;
 
 public class MapGenerator : MonoBehaviour
 {
@@ -18,12 +19,20 @@ public class MapGenerator : MonoBehaviour
     private List<Room> rooms = new();
     private List<LineRenderer> lines = new();
 
+    public List<RoomDataSO> roomDataList = new();
+    private Dictionary<RoomType, RoomDataSO> roomDataDict = new();
+
     private void Awake()
     {
         screenHeight = Camera.main.orthographicSize * 2f;
         screenWidth = screenHeight * Camera.main.aspect;
 
         columnWidth = screenWidth / mapConfig.roomBlueprints.Count;
+
+        foreach (var roomData in roomDataList)
+        {
+            roomDataDict[roomData.roomType] = roomData;
+        }
     }
 
     private void Start()
@@ -40,10 +49,10 @@ public class MapGenerator : MonoBehaviour
         {
             var blueprint = mapConfig.roomBlueprints[column];
 
-            var amount = Random.Range(blueprint.min, blueprint.max);
+            var amount = UnityEngine.Random.Range(blueprint.min, blueprint.max);
             while (amount == last_amount)
             {
-                amount = Random.Range(blueprint.min, blueprint.max);
+                amount = UnityEngine.Random.Range(blueprint.min, blueprint.max);
             }
             last_amount = amount;
 
@@ -66,11 +75,14 @@ public class MapGenerator : MonoBehaviour
                 }
                 else if (column != 0)
                 {
-                    newPosition.x = generatePoint.x + Random.Range(-boarder/2f, boarder/2f);
+                    newPosition.x = generatePoint.x + UnityEngine.Random.Range(-boarder/2f, boarder/2f);
                 }
                 newPosition.y = startHeight - i * roomGapY;
+                // Create room with a random room type
                 var room = Instantiate(roomPrefab, newPosition, Quaternion.identity, transform);
+                RoomType newType = GetRandomRoomType(mapConfig.roomBlueprints[column].roomType);
 
+                room.SetupRoom(column, i, GetRoomData(newType));
                 rooms.Add(room);
                 currentColumnRooms.Add(room);
             }
@@ -142,7 +154,7 @@ public class MapGenerator : MonoBehaviour
                 return;
             }
 
-            var range = ranges[Random.Range(0, ranges.Count)];
+            var range = ranges[UnityEngine.Random.Range(0, ranges.Count)];
 
             for (int j = range.x; j <= range.y; j++)
             {
@@ -181,7 +193,7 @@ public class MapGenerator : MonoBehaviour
     {
         Room target;
 
-        target = column2[Random.Range(0, column2.Count)];
+        target = column2[UnityEngine.Random.Range(0, column2.Count)];
 
         // Create Line
         var line = Instantiate(linePrefab, transform);
@@ -215,5 +227,21 @@ public class MapGenerator : MonoBehaviour
         }
         lines.Clear();
         CreateMap();
+    }
+
+    private RoomDataSO GetRoomData(RoomType roomType)
+    {
+        return roomDataDict[roomType];
+    }
+
+    private RoomType GetRandomRoomType(RoomType flags)
+    {
+        string[] options = flags.ToString().Split(",");
+
+        string randomOption = options[UnityEngine.Random.Range(0, options.Length)];
+
+        RoomType roomType = (RoomType)Enum.Parse(typeof(RoomType), randomOption);
+
+        return roomType;
     }
 }
