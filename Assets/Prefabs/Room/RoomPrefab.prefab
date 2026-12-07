@@ -87,6 +87,7 @@ MonoBehaviour:
   line: 0
   roomData: {fileID: 11400000, guid: 17f6fd30a3d3f4ec8832dcfe699879d7, type: 2}
   roomState: 0
+  loadRoomEvent: {fileID: 11400000, guid: 296172f5e8b9a41a1a1fa144e8da7508, type: 2}
 --- !u!1 &1037633099342527645
 GameObject:
   m_ObjectHideFlags: 0

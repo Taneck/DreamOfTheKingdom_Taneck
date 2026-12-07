@@ -8,6 +8,8 @@ public class Room : MonoBehaviour
     public RoomDataSO roomData;
     public RoomState roomState;
 
+    [Header("Broadcasting")]
+    public ObjectEventSO loadRoomEvent;
     private void Awake()
     {
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
@@ -21,6 +23,7 @@ public class Room : MonoBehaviour
     private void OnMouseDown()
     {
         Debug.Log("Room clicked: " + roomData.roomType);
+        loadRoomEvent.RaiseEvent(roomData, this);
     }
 
     /// <summary>
