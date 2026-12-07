@@ -3,8 +3,11 @@ using UnityEngine;
 
 public class MapGenerator : MonoBehaviour
 {
+    [Header("Map Config")]
     public MapConfigSO mapConfig;
+    [Header("Prefabs")]
     public Room roomPrefab;
+    public LineRenderer linePrefab;
 
     private float screenHeight;
     private float screenWidth;
@@ -13,6 +16,7 @@ public class MapGenerator : MonoBehaviour
     public float boarder;
 
     private List<Room> rooms = new();
+    private List<LineRenderer> lines = new();
 
     private void Awake()
     {
@@ -29,6 +33,8 @@ public class MapGenerator : MonoBehaviour
 
     public void CreateMap()
     {
+        List<Room> previousColumnRooms = new();
+
         var last_amount = 0;
         for (int column = 0; column < mapConfig.roomBlueprints.Count; column++)
         {
@@ -47,6 +53,8 @@ public class MapGenerator : MonoBehaviour
 
             var newPosition = generatePoint;
 
+            List<Room> currentColumnRooms = new();
+
             var roomGapY = screenHeight / (amount + 1);
             // Generate rooms vertically with equal spacing based on roomGapY
             for (int i = 0; i < amount; i++)
@@ -54,7 +62,7 @@ public class MapGenerator : MonoBehaviour
                 // If it's the last column(boss room)
                 if (column == mapConfig.roomBlueprints.Count - 1)
                 {
-                    newPosition.x = screenWidth / 2 - boarder * 2;
+                    newPosition.x = screenWidth / 2 - boarder;
                 }
                 else if (column != 0)
                 {
@@ -64,9 +72,134 @@ public class MapGenerator : MonoBehaviour
                 var room = Instantiate(roomPrefab, newPosition, Quaternion.identity, transform);
 
                 rooms.Add(room);
+                currentColumnRooms.Add(room);
+            }
+            // Connect rooms from the previous column to the current column
+            if (previousColumnRooms.Count > 0)
+            {
+                CreateConnections(previousColumnRooms, currentColumnRooms);
+            }
+            previousColumnRooms = currentColumnRooms;
+        }
+    }
+
+    private void CreateConnections(List<Room> column1, List<Room> column2)
+    {
+        if (column1.Count == 0 || column2.Count == 0)
+        {
+            Debug.LogError("Cannot connect empty room columns.", this);
+            return;
+        }
+
+        // sort the rooms in each column by their y position in descending order
+        var sources = new List<Room>(column1);
+        var targets = new List<Room>(column2);
+
+        sources.Sort((a, b) =>
+            b.transform.position.y.CompareTo(a.transform.position.y));
+        targets.Sort((a, b) =>
+            b.transform.position.y.CompareTo(a.transform.position.y));
+
+        // if the number of rooms in the next column exceeds twice the number of rooms in the current column
+        // must allow more than two connections per room
+        int maxConnections = Mathf.Max(
+            2,
+            Mathf.CeilToInt((float)targets.Count / sources.Count)
+        );
+
+        int lastTarget = -1;
+
+        for (int i = 0; i < sources.Count; i++)
+        {
+            int remainingSources = sources.Count - i - 1;
+            var ranges = new List<Vector2Int>();
+
+            int firstStart = Mathf.Max(0, lastTarget);
+            int lastStart = Mathf.Min(lastTarget + 1, targets.Count - 1);
+
+            for (int start = firstStart; start <= lastStart; start++)
+            {
+                int maxEnd = Mathf.Min(
+                    start + maxConnections - 1,
+                    targets.Count - 1
+                );
+
+                for (int end = start; end <= maxEnd; end++)
+                {
+                    int uncoveredTargets = targets.Count - end - 1;
+
+                    // Ensure that there is enough connection capacity left for the remaining rooms in the next column
+                    if (uncoveredTargets <= remainingSources * maxConnections)
+                    {
+                        ranges.Add(new Vector2Int(start, end));
+                    }
+                }
+            }
+
+            if (ranges.Count == 0)
+            {
+                Debug.LogError("No valid non-crossing connection range.", this);
+                return;
+            }
+
+            var range = ranges[Random.Range(0, ranges.Count)];
+
+            for (int j = range.x; j <= range.y; j++)
+            {
+                var line = Instantiate(linePrefab, transform);
+                line.SetPosition(0, sources[i].transform.position);
+                line.SetPosition(1, targets[j].transform.position);
+                lines.Add(line);
+            }
+
+            lastTarget = range.y;
+        }
+    }
+
+    /* Deprecated connection method, replaced by new connection logic
+
+    private void CreateConnections(List<Room> column1, List<Room> column2)
+    {
+        HashSet<Room> connectedColumn2Rooms = new();
+
+        foreach (var room in column1)
+        {
+            var target = ConnectToRandomRoom(room, column2, false);
+            connectedColumn2Rooms.Add(target);
+        }
+
+        foreach (var room in column2)
+        {
+            if (!connectedColumn2Rooms.Contains(room))
+            {
+                ConnectToRandomRoom(room, column1, true);
             }
         }
     }
+
+    private Room ConnectToRandomRoom(Room room, List<Room> column2, bool reverse = false)
+    {
+        Room target;
+
+        target = column2[Random.Range(0, column2.Count)];
+
+        // Create Line
+        var line = Instantiate(linePrefab, transform);
+        if (!reverse)
+        {
+            line.SetPosition(0, room.transform.position);
+            line.SetPosition(1, target.transform.position);
+        }
+        else
+        {
+            line.SetPosition(0, target.transform.position);
+            line.SetPosition(1, room.transform.position);
+        }
+        lines.Add(line);
+
+        return target;
+    }
+    */
 
     [ContextMenu("ReGenerate Room")]
     public void ReGenerateRoom()
@@ -76,6 +209,11 @@ public class MapGenerator : MonoBehaviour
             Destroy(room.gameObject);
         }
         rooms.Clear();
+        foreach (var line in lines)
+        {
+            Destroy(line.gameObject);
+        }
+        lines.Clear();
         CreateMap();
     }
 }
