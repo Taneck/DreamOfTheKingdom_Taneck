@@ -251,6 +251,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   mapConfig: {fileID: 11400000, guid: c1f9e3dd09b644ba2a7518e19e2c9c49, type: 2}
+  mapLayout: {fileID: 11400000, guid: 6e4e68cf9c9b14ad9bd5d1080554b303, type: 2}
   roomPrefab: {fileID: 3265868642573801606, guid: 18c451f66c75240aca16362ed45008fa, type: 3}
   linePrefab: {fileID: 293749206159442492, guid: 4a0f052da69304f2fbf8624aca373bb1, type: 3}
   boarder: 1.2

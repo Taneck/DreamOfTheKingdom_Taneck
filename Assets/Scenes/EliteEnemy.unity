@@ -354,6 +354,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf0ee6ea72f864873b3b06fcc6f9eaf6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  loadMapEvent: {fileID: 11400000, guid: 6b37cbacdf90345f2ba7e50c38f6628b, type: 2}
 --- !u!1 &1797448744
 GameObject:
   m_ObjectHideFlags: 0

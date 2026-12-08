@@ -1,11 +1,14 @@
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using System.Security.Principal;
 
 public class MapGenerator : MonoBehaviour
 {
     [Header("Map Config")]
     public MapConfigSO mapConfig;
+    [Header("Map Layout")]
+    public MapLayoutSO mapLayout;
     [Header("Prefabs")]
     public Room roomPrefab;
     public LineRenderer linePrefab;
@@ -35,9 +38,19 @@ public class MapGenerator : MonoBehaviour
         }
     }
 
-    private void Start()
+    // private void Start()
+    // {
+    //     CreateMap();
+    // }
+
+    private void OnEnable()
     {
-        CreateMap();
+        if (mapLayout.mapRoomDataList.Count > 0)
+        {
+            LoadMap();
+        }else{
+            CreateMap();
+        }
     }
 
     public void CreateMap()
@@ -93,6 +106,8 @@ public class MapGenerator : MonoBehaviour
             }
             previousColumnRooms = currentColumnRooms;
         }
+    
+        SaveMap();
     }
 
     private void CreateConnections(List<Room> column1, List<Room> column2)
@@ -243,5 +258,62 @@ public class MapGenerator : MonoBehaviour
         RoomType roomType = (RoomType)Enum.Parse(typeof(RoomType), randomOption);
 
         return roomType;
+    }
+
+    private void SaveMap()
+    {
+        mapLayout.mapRoomDataList = new();
+        
+        // Adding all the rooms to the map layout data list
+        for (int i = 0; i < rooms.Count; i++)
+        {
+            var room = new MapRoomData()
+            {
+                posX = rooms[i].transform.position.x,
+                posY = rooms[i].transform.position.y,
+                column = rooms[i].column,
+                line = rooms[i].line,
+                roomData = rooms[i].roomData,
+                roomState = rooms[i].roomState
+            };
+            mapLayout.mapRoomDataList.Add(room);
+        }
+
+        mapLayout.linePositionList = new();
+        // Adding all the lines
+        for (int i = 0; i < lines.Count; i++)
+        {
+            var line = new LinePosition()
+            {
+                startPos = new SerializeVector3(lines[i].GetPosition(0)),
+                endPos = new SerializeVector3(lines[i].GetPosition(1))
+            };
+            mapLayout.linePositionList.Add(line);
+        }
+    }
+
+
+    private void LoadMap()
+    {
+        // Read Room data and create room
+        for (int i = 0; i < mapLayout.mapRoomDataList.Count; i++)
+        {
+            var newPos = new Vector3(mapLayout.mapRoomDataList[i].posX, mapLayout.mapRoomDataList[i].posY, 0);
+            var newRoom = Instantiate(roomPrefab, newPos, Quaternion.identity, transform);
+            newRoom.roomState = mapLayout.mapRoomDataList[i].roomState;
+            newRoom.SetupRoom(mapLayout.mapRoomDataList[i].column, mapLayout.mapRoomDataList[i].line, mapLayout.mapRoomDataList[i].roomData);
+
+            rooms.Add(newRoom);
+        }
+
+        // Read Line data and create lines
+        for (int i = 0; i < mapLayout.linePositionList.Count; i++)
+        {
+            var line = Instantiate(linePrefab, transform);
+            line.SetPosition(0, mapLayout.linePositionList[i].startPos.ToVector3());
+            line.SetPosition(1, mapLayout.linePositionList[i].endPos.ToVector3());
+
+            lines.Add(line);
+        }
     }
 }
