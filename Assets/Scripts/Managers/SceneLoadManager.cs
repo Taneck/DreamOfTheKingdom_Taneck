@@ -7,7 +7,10 @@ public class SceneLoadManager : MonoBehaviour
 {
     private AssetReference currentScene;
     public AssetReference map;
+    private Vector2Int currentRoomVector;
 
+    [Header("Broadcasting")]
+    public ObjectEventSO afterRoomLoadedEvent;
 
     /// <summary>
     /// Listening during the room load
@@ -15,10 +18,13 @@ public class SceneLoadManager : MonoBehaviour
     /// <param name="data"></param>
     public async void OnLoadRoomEvent(object data)
     {
-        if (data is RoomDataSO)
+        if (data is Room)
         {
-            var currentData = (RoomDataSO)data;
+            Room currentRoom = data as Room;
+
+            var currentData = currentRoom.roomData;
             // Debug.Log("Loading room: " + currentData.roomType);
+            currentRoomVector = new(currentRoom.column, currentRoom.line);
 
             currentScene = currentData.sceneToLoad;
         }
@@ -26,6 +32,8 @@ public class SceneLoadManager : MonoBehaviour
         await UnloadSceneTask();
         // Load the room
         await LoadSceneTask();
+
+        afterRoomLoadedEvent.RaiseEvent(currentRoomVector, this);
     }
 
     /// <summary>

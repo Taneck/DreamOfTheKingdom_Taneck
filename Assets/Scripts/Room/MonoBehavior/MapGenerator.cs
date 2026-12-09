@@ -95,6 +95,15 @@ public class MapGenerator : MonoBehaviour
                 var room = Instantiate(roomPrefab, newPosition, Quaternion.identity, transform);
                 RoomType newType = GetRandomRoomType(mapConfig.roomBlueprints[column].roomType);
 
+                if (column == 0)
+                {
+                    room.roomState = RoomState.Attainable;
+                }
+                else
+                {
+                    room.roomState = RoomState.Locked;
+                }
+
                 room.SetupRoom(column, i, GetRoomData(newType));
                 rooms.Add(room);
                 currentColumnRooms.Add(room);
@@ -173,6 +182,8 @@ public class MapGenerator : MonoBehaviour
 
             for (int j = range.x; j <= range.y; j++)
             {
+                sources[i].linkTo.Add(new Vector2Int(targets[j].column, targets[j].line));
+
                 var line = Instantiate(linePrefab, transform);
                 line.SetPosition(0, sources[i].transform.position);
                 line.SetPosition(1, targets[j].transform.position);
@@ -274,7 +285,8 @@ public class MapGenerator : MonoBehaviour
                 column = rooms[i].column,
                 line = rooms[i].line,
                 roomData = rooms[i].roomData,
-                roomState = rooms[i].roomState
+                roomState = rooms[i].roomState,
+                linkTo = rooms[i].linkTo
             };
             mapLayout.mapRoomDataList.Add(room);
         }
@@ -302,7 +314,7 @@ public class MapGenerator : MonoBehaviour
             var newRoom = Instantiate(roomPrefab, newPos, Quaternion.identity, transform);
             newRoom.roomState = mapLayout.mapRoomDataList[i].roomState;
             newRoom.SetupRoom(mapLayout.mapRoomDataList[i].column, mapLayout.mapRoomDataList[i].line, mapLayout.mapRoomDataList[i].roomData);
-
+            newRoom.linkTo = mapLayout.mapRoomDataList[i].linkTo;
             rooms.Add(newRoom);
         }
 

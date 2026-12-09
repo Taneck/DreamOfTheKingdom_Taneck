@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Room : MonoBehaviour
@@ -7,6 +8,7 @@ public class Room : MonoBehaviour
     private SpriteRenderer spriteRenderer;
     public RoomDataSO roomData;
     public RoomState roomState;
+    public List<Vector2Int> linkTo = new();
 
     [Header("Broadcasting")]
     public ObjectEventSO loadRoomEvent;
@@ -15,15 +17,13 @@ public class Room : MonoBehaviour
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
     }
 
-    private void Start()
-    {
-        SetupRoom(0, 0, roomData);
-    }
-
     private void OnMouseDown()
     {
-        Debug.Log("Room clicked: " + roomData.roomType);
-        loadRoomEvent.RaiseEvent(roomData, this);
+        // Debug.Log("Room clicked: " + roomData.roomType);
+        if (roomState == RoomState.Attainable)
+        {
+            loadRoomEvent.RaiseEvent(this, this);
+        }
     }
 
     /// <summary>
@@ -39,5 +39,13 @@ public class Room : MonoBehaviour
         this.roomData = roomData;
 
         spriteRenderer.sprite = roomData.roomIcon;
+
+        spriteRenderer.color = roomState switch
+        {
+            RoomState.Locked => new Color(0.5f, 0.5f, 0.5f, 1f),
+            RoomState.Attainable => new Color(0f, 0.8f, 0f, 0.7f),
+            RoomState.Visited => Color.white,
+            _ => throw new System.NotImplementedException()
+        };
     }
 }
