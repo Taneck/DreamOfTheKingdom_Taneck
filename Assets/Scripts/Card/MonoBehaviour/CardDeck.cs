@@ -4,6 +4,7 @@ using UnityEngine;
 public class CardDeck : MonoBehaviour
 {
     public CardManager cardManager;
+    public CardLayoutManager cardLayoutManager;
 
     private List<CardDataSO> drawDeck = new();
     private List<CardDataSO> discardDeck = new();
@@ -14,6 +15,8 @@ public class CardDeck : MonoBehaviour
     {
         //for test
         InitializeDeck();
+
+        DrawCard(3);
     }
 
     public void InitializeDeck()
@@ -54,7 +57,20 @@ public class CardDeck : MonoBehaviour
                 var card = cardManager.GetCardObject().GetComponent<Card>();
                 card.Init(currentCardData);
                 handCardObjectList.Add(card);
+
+                SetCardLayout();
             }
+        }
+    }
+
+    private void SetCardLayout()
+    {
+        for (int i = 0; i < handCardObjectList.Count; i++)
+        {
+            Card currentCard = handCardObjectList[i];
+
+            CardTransform cardTransform = cardLayoutManager.GetCardTransform(i, handCardObjectList.Count);
+            currentCard.transform.SetPositionAndRotation(cardTransform.pos, cardTransform.rotation);
         }
     }
 }
