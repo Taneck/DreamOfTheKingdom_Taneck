@@ -62,7 +62,6 @@ public class CardDeck : MonoBehaviour
             handCardObjectList.Add(card);
             var delay = 0.2f;
             SetCardLayout(delay);
-
         }
     }
 
@@ -76,16 +75,17 @@ public class CardDeck : MonoBehaviour
 
             // currentCard.transform.SetPositionAndRotation(cardTransform.pos, cardTransform.rotation);
 
+            currentCard.isAnimating = true;
+
             currentCard.transform.DOScale(Vector3.one, 0.2f).SetDelay(delay).onComplete = () =>
             {
-                currentCard.transform.DOMove(cardTransform.pos, 0.5f);
+                currentCard.transform.DOMove(cardTransform.pos, 0.5f).onComplete = () => currentCard.isAnimating = false;
                 currentCard.transform.DORotateQuaternion(cardTransform.rotation, 0.5f);
             };
 
             //set card sorting order
             currentCard.GetComponent<SortingGroup>().sortingOrder = i;
-
-
+            currentCard.UpdatePositionRotation(cardTransform.pos, cardTransform.rotation);
         }
     }
 }
