@@ -22,6 +22,11 @@ public class CardManager : MonoBehaviour
         }
     }
 
+    private void OnDisable()
+    {
+        currentCardLibrary.cardLibraryList.Clear();
+    }
+
 
     #region Get Project cards
     /// <summary>
@@ -49,9 +54,15 @@ public class CardManager : MonoBehaviour
     #endregion
 
 
+    /// <summary>
+    /// The method called when drawing card to get Card GameObject
+    /// </summary>
+    /// <returns></returns>
     public GameObject GetCardObject()
     {
-        return poolTool.GetObjectFromPool();
+        var cardObject = poolTool.GetObjectFromPool();
+        cardObject.transform.localScale = Vector3.zero;
+        return cardObject;
     }
 
     public void DiscardCard(GameObject cardObject)

@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be3e8abbaf5fd4784b474a808faa2c81, type: 3}
   m_Name: Player Hold Library
   m_EditorClassIdentifier: 
-  cardLibraryEntries: []
+  cardLibraryList: []
