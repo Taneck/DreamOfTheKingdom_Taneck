@@ -6,11 +6,17 @@ public class CardLayoutManager : MonoBehaviour
     public bool isHorizontal;
     public float maxWidth = 7f;
     public float cardSpacing = 2f;
+    [Header("Curve arguments for card layout")]
+    public float angleBetweenCards = 7f;
+    public float radius = 17f;
     public Vector3 centerPoint;
 
     [SerializeField]private List<Vector3> cardPositions = new();
     private List<Quaternion> cardRotations = new();
 
+    private void Awake() {
+        centerPoint = isHorizontal ? Vector3.up * -4.5f : Vector3.up * -21.5f;
+    }
 
     public CardTransform GetCardTransform(int index, int totalCards)
     {
@@ -43,7 +49,23 @@ public class CardLayoutManager : MonoBehaviour
         }
         else
         {
-            //TODO
+            float cardAngle = (numberOfCards - 1) * angleBetweenCards / 2;
+            for (int i = 0; i < numberOfCards; i++)
+            {
+                var pos = FanCardPositions(cardAngle - i * angleBetweenCards);
+                var rotation = Quaternion.Euler(0, 0, cardAngle - i * angleBetweenCards);
+                cardPositions.Add(pos);
+                cardRotations.Add(rotation);
+            }
         }
+    }
+
+    private Vector3 FanCardPositions(float angle)
+    {
+        return new Vector3(
+            centerPoint.x - Mathf.Sin(Mathf.Deg2Rad * angle) * radius,
+            centerPoint.y + Mathf.Cos(Mathf.Deg2Rad * angle) * radius,
+            0
+        );
     }
 }
