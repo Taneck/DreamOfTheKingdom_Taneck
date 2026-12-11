@@ -404,6 +404,7 @@ GameObject:
   - component: {fileID: 9064534315069949294}
   - component: {fileID: 2331621826804618642}
   - component: {fileID: 2058883762267560845}
+  - component: {fileID: 1488198619553932130}
   m_Layer: 6
   m_Name: Card
   m_TagString: Untagged
@@ -503,6 +504,22 @@ MonoBehaviour:
   typeText: {fileID: 7109958492227295004}
   cardName: {fileID: 7399412351615735491}
   cardData: {fileID: 0}
+  originalPosition: {x: 0, y: 0, z: 0}
+  originalRotation: {x: 0, y: 0, z: 0, w: 0}
+  originalLayerOrder: 0
+  isAnimating: 0
+--- !u!114 &1488198619553932130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2277228347402766576}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bb0535aa001441e798235270476becb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &3054640821213778445
 GameObject:
   m_ObjectHideFlags: 0

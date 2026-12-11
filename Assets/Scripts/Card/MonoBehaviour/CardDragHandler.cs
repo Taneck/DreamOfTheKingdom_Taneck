@@ -1,0 +1,50 @@
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+public class CardDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+{   
+    private Card currentCard;
+    private bool canMove;
+    private bool canExecute;
+    public void OnBeginDrag(PointerEventData eventData)
+    {
+        // Handle begin drag event
+        currentCard = GetComponent<Card>();
+        switch (currentCard.cardData.cardType)
+        {
+            case CardType.Attack:
+                break;
+            case CardType.Skill:
+            case CardType.Ability:
+                canMove = true;
+                break;
+        }
+    }
+
+    public void OnDrag(PointerEventData eventData)
+    {
+        // Handle drag event
+        if (canMove)
+        {
+            currentCard.isAnimating = true;
+            Vector3 screenPos = new(Input.mousePosition.x, Input.mousePosition.y, 10);
+            Vector3 worldPos = Camera.main.ScreenToWorldPoint(screenPos);
+            currentCard.transform.position = worldPos;
+            canExecute = worldPos.y > 1f;
+        }
+    }
+
+    public void OnEndDrag(PointerEventData eventData)
+    {
+        // Handle end drag event
+        if (canExecute)
+        {
+            // Execute card effect here
+        }
+        else
+        {
+            currentCard.ResetCardTransform();
+            currentCard.isAnimating = false;
+        }
+    }
+}
