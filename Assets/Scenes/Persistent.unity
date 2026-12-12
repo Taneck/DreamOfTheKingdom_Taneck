@@ -689,6 +689,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1901279652}
   - component: {fileID: 1901279653}
+  - component: {fileID: 1901279654}
   m_Layer: 0
   m_Name: CardDeck
   m_TagString: Untagged
@@ -726,6 +727,34 @@ MonoBehaviour:
   cardManager: {fileID: 242356194}
   cardLayoutManager: {fileID: 425083543}
   deckPosition: {x: 0, y: 0, z: 0}
+--- !u!114 &1901279654
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1901279651}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fad6469ae8404943ae182546b7911b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  eventSO: {fileID: 11400000, guid: 6678aba31adb44d8fb2023f24fe86dce, type: 2}
+  response:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1901279653}
+        m_TargetAssemblyTypeName: CardDeck, Assembly-CSharp
+        m_MethodName: InitializeDeck
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

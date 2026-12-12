@@ -35,7 +35,7 @@ public class CardDeck : MonoBehaviour
                 drawDeck.Add(entry.cardData);
             }
         }
-        // TODO: Shuffle the drawDeck, number of drawDeck and discardDeck
+        ShuffleDeck();
     }
 
     [ContextMenu("Test Draw Card")]
@@ -48,17 +48,25 @@ public class CardDeck : MonoBehaviour
     {
         for (int i = 0; i < amount; i++)
         {
-            if (drawDeck.Count == 0)
-            {
-                // TODO: Shuffle the drawDeck
-            }
-
             CardDataSO currentCardData = drawDeck[0];
             drawDeck.RemoveAt(0);
+            if (drawDeck.Count == 0)
+            {
+                foreach (var cardData in discardDeck)
+                {
+                    drawDeck.Add(cardData);
+                }
+                ShuffleDeck();
+            }
+
+            // TODO: Update UI numbers
+
             // Instantiate the card object using cardManager and add it to handCardObjectList
             var card = cardManager.GetCardObject().GetComponent<Card>();
+            // Initialize
             card.Init(currentCardData);
             card.transform.position = deckPosition;
+
             handCardObjectList.Add(card);
             var delay = 0.2f;
             SetCardLayout(delay);
@@ -87,5 +95,36 @@ public class CardDeck : MonoBehaviour
             currentCard.GetComponent<SortingGroup>().sortingOrder = i;
             currentCard.UpdatePositionRotation(cardTransform.pos, cardTransform.rotation);
         }
+    }
+
+    /// <summary>
+    /// Shuffle logic
+    /// </summary>
+    private void ShuffleDeck()
+    {
+        discardDeck.Clear();
+        // TODO: Update UI
+
+        for (int i = 0; i < drawDeck.Count; i++)
+        {
+            CardDataSO temp = drawDeck[i];
+            int randomIndex = Random.Range(i, drawDeck.Count);
+            drawDeck[i] = drawDeck[randomIndex];
+            drawDeck[randomIndex] = temp;
+        }
+    }
+
+    /// <summary>
+    /// Discard logic, event method
+    /// </summary>
+    /// <param name="card">The card to discard</param>
+    public void DiscardCard(Card card)
+    {
+        discardDeck.Add(card.cardData);
+        handCardObjectList.Remove(card);
+
+        cardManager.DiscardCard(card.gameObject);
+
+        SetCardLayout(0);
     }
 }
