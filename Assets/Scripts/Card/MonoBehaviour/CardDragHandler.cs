@@ -8,6 +8,8 @@ public class CardDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
     private Card currentCard;
     private bool canMove;
     private bool canExecute;
+
+    private CharacterBase targetCharacter;
     public void OnBeginDrag(PointerEventData eventData)
     {
         // Handle begin drag event
@@ -35,6 +37,19 @@ public class CardDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
             currentCard.transform.position = worldPos;
             canExecute = worldPos.y > 1f;
         }
+        else
+        {
+            if (eventData.pointerEnter == null) return;
+
+            if (eventData.pointerEnter.CompareTag("Enemy"))
+            {
+                canExecute = true;
+                targetCharacter = eventData.pointerEnter.GetComponent<CharacterBase>();
+                return;
+            }
+            canExecute = false;
+            targetCharacter = null;
+        }
     }
 
     public void OnEndDrag(PointerEventData eventData)
@@ -47,7 +62,7 @@ public class CardDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
         // Handle end drag event
         if (canExecute)
         {
-            // Execute card effect here
+            currentCard.ExecuteCardEffects(currentCard.player, targetCharacter);
         }
         else
         {

@@ -118,8 +118,9 @@ public class CardDeck : MonoBehaviour
     /// Discard logic, event method
     /// </summary>
     /// <param name="card">The card to discard</param>
-    public void DiscardCard(Card card)
+    public void DiscardCard(object obj)
     {
+        Card card = obj as Card;
         discardDeck.Add(card.cardData);
         handCardObjectList.Remove(card);
 

@@ -24,3 +24,10 @@ public enum CardType
     Skill,
     Ability
 }
+
+public enum EffectTargetType
+{
+    Self,
+    Target,
+    All,
+}

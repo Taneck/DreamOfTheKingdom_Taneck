@@ -18,3 +18,5 @@ MonoBehaviour:
   cardType: 0
   description: "\u5BF9\u76EE\u6807\u9020\u6210 <color=\"white\">9</color> \u70B9\u4F24\u5BB3\nDeals
     <color=\"white\">9</color> damage to target"
+  effects:
+  - {fileID: 11400000, guid: e61a5c3768f5743648ccdf65e83c725d, type: 2}

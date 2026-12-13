@@ -17,6 +17,11 @@ public class Card : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 
     public bool isAnimating;
 
+    public Player player;
+
+    [Header("Broadcasting")]
+    public ObjectEventSO discardCardEvent;
+
     private void Start()
     {
         Init(cardData);
@@ -28,6 +33,7 @@ public class Card : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         cardSprite.sprite = data.cardImage;
         costText.text = data.cost.ToString();
         descriptionText.text = data.description;
+        cardName.text = data.cardName;
         typeText.text = data.cardType switch
         {
             CardType.Attack => "攻击 Attack",
@@ -35,7 +41,8 @@ public class Card : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
             CardType.Ability => "能力 Ability",
             _ => throw new System.NotImplementedException()
         };
-        cardName.text = data.cardName;
+
+        player = GameObject.FindWithTag("Player").GetComponent<Player>();
     }
 
     public void UpdatePositionRotation(Vector3 position, Quaternion rotation)
@@ -65,5 +72,15 @@ public class Card : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
         transform.SetPositionAndRotation(originalPosition, originalRotation);
         GetComponent<SortingGroup>().sortingOrder = originalLayerOrder;
+    }
+
+    public void ExecuteCardEffects(CharacterBase from, CharacterBase target)
+    {
+        //TODO: Consume energy, recycle card
+        discardCardEvent?.RaiseEvent(this, this);
+        foreach (var effect in cardData.effects)
+        {
+            effect.Execute(from, target);
+        }
     }
 }
