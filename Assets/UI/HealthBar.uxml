@@ -1,3 +1,4 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:ProgressBar value="29.8" title="40/60" name="HealthBar" style="position: absolute; width: 300px; left: -150px; top: -20px; height: auto;" />
+    <Style src="project://database/Assets/UI/USS/HealthBarUSS.uss?fileID=7433441132597879392&amp;guid=4e4a0143f77c447d8ad83250bb86cc4e&amp;type=3#HealthBarUSS" />
+    <ui:ProgressBar value="29.8" title="40/60" name="HealthBar" style="position: absolute; width: 300px; left: -150px; top: -20px; height: auto; -unity-font-definition: url(&quot;project://database/Assets/Fonts/SmileySans-Oblique.ttf?fileID=12800000&amp;guid=a1612104226554f58ab8971cef922367&amp;type=3#SmileySans-Oblique&quot;); font-size: 40px; color: rgb(255, 255, 255); -unity-text-outline-width: 1px; -unity-text-outline-color: rgb(0, 0, 0);" />
 </ui:UXML>
